@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de Gastos Avançado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Controle de Gastos</h1>
+
+        <div class="filtros">
+            <input type="text" id="pesquisaInput" placeholder="Pesquisar descrição ou categoria">
+            <select id="filtroPeriodo">
+                <option value="todos">Todos os dias</option>
+                <option value="mes">Mês atual</option>
+            </select>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Gasto <i class="fas fa-money-bill-wave"></i></h3>
+                <p id="totalGasto">R$ 0,00</p>
+            </div>
+            <div class="card">
+                <h3>Média por Gasto <i class="fas fa-calculator"></i></h3>
+                <p id="mediaGasto">R$ 0,00</p>
+            </div>
+            <div class="card">
+                <h3>Maior Gasto <i class="fas fa-arrow-up"></i></h3>
+                <p id="maiorGasto">R$ 0,00</p>
+            </div>
+        </div>
+
+        <form id="gastoForm">
+            <input type="text" id="descricao" placeholder="Descrição" required>
+            <input type="number" id="valor" placeholder="Valor" step="0.01" required>
+            <input type="date" id="data" required>
+            <button type="submit">Adicionar / Atualizar Gasto</button>
+        </form>
+
+        <h2>Gastos</h2>
+        <div class="table-container">
+            <table id="tabelaGastos">
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Categoria</th>
+                        <th>Subcategoria</th>
+                        <th>Valor</th>
+                        <th>Data</th>
+                        <th>Editar</th>
+                        <th>Excluir</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <h2>Gastos por Categoria (Pizza)</h2>
+        <canvas id="graficoPizza" width="300" height="150"></canvas>
+
+        <h2>Gastos por Categoria (Barras)</h2>
+        <canvas id="graficoBarras" width="300" height="150"></canvas>
+
+        <div id="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
